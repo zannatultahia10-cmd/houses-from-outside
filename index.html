@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Houses From Outside — Animation Lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #141820;
+      color: #f0f4f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .hud {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      background: rgba(20, 24, 32, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+
+  <!-- Live Server বা plain HTML-এ Three.js ও Addons ইমপোর্ট করার জন্য Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <strong>Animation Lab: Houses From Outside</strong><br />
+    Click Cottage or Button to change texture<br />
+    <button id="toggleTextureBtn" type="button" style="margin-top:8px;padding:6px 10px;border-radius:6px;border:none;cursor:pointer;font-weight:600;">
+      Cottage Texture: Original
+    </button>
+    <button id="toggleLightAnimBtn" type="button" style="margin-top:8px;margin-left:6px;padding:6px 10px;border-radius:6px;border:none;cursor:pointer;font-weight:600;">
+      Light Orbit: ON
+    </button>
+    <button id="toggleCameraAnimBtn" type="button" style="margin-top:8px;margin-left:6px;padding:6px 10px;border-radius:6px;border:none;cursor:pointer;font-weight:600;">
+      Road Camera: OFF
+    </button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
